@@ -1,0 +1,5 @@
+n_groups,largest_group,median_group_size,singletons,fraction_in_singletons,dataset,split
+269,316,1.0,197,0.17636526410026857,esol,scaffold
+346,81,1.0,203,0.18173679498657117,esol,cluster
+2408,76,1.0,1857,0.4421428571428571,lipo,scaffold
+1081,94,1.0,614,0.1461904761904762,lipo,cluster

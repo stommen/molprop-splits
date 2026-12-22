@@ -1,0 +1,46 @@
+{
+  "datasets": {
+    "esol": {
+      "rows_in_file": 1128,
+      "unparseable_smiles": 0,
+      "missing_target": 0,
+      "duplicate_molecules": 11,
+      "rows_removed_as_duplicates": 11,
+      "max_spread_between_duplicates": 1.03,
+      "molecules_kept": 1117
+    },
+    "lipo": {
+      "rows_in_file": 4200,
+      "unparseable_smiles": 0,
+      "missing_target": 0,
+      "duplicate_molecules": 0,
+      "rows_removed_as_duplicates": 0,
+      "max_spread_between_duplicates": 0.0,
+      "molecules_kept": 4200
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_fraction": 0.2,
+  "butina_cutoff": 0.65,
+  "fingerprint": {
+    "radius": 2,
+    "bits": 2048
+  },
+  "descriptors": [
+    "MolWt",
+    "MolLogP",
+    "TPSA",
+    "NumRotatableBonds",
+    "NumHDonors",
+    "NumHAcceptors",
+    "RingCount",
+    "FractionCSP3"
+  ],
+  "total_runtime_seconds": 1371.72087776
+}

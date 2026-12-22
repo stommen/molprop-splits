@@ -1,0 +1,35 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest -v
+      - name: Smoke-run the pipeline (one seed, ESOL only)
+        run: |
+          python scripts/run_experiments.py \
+            --datasets esol --seeds 0 --skip-cutoff-sweep --out /tmp/ci-results
+          python - <<'PY'
+          import pandas as pd
+          summary = pd.read_csv("/tmp/ci-results/summary.csv")
+          assert len(summary) == 12, summary
+          assert summary["rmse_mean"].notna().all()
+          print(summary[["split", "model", "rmse_mean"]].to_string(index=False))
+          PY
